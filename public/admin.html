@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private wedding album</title>
+<link rel="stylesheet" href="/style.css">
+<main class="wide">
+  <p class="eyebrow">Couple only</p>
+  <h1>Wedding album</h1>
+  <p>Sign in as <strong>admin</strong> in the browser prompt. Use a private window and close it to sign out.</p>
+  <button id="refresh">Load or refresh album</button>
+  <p id="notice" role="alert"></p>
+  <div id="dashboard" hidden>
+    <section>
+      <h2>Venue guest entry</h2>
+      <p><a href="https://wedding-guest.YOUR-SUBDOMAIN.workers.dev/">Permanent QR destination</a></p>
+      <strong id="entry-state"></strong>
+      <p id="registrations"></p>
+      <form id="entrance">
+        <label>Active event <select id="active-day" required></select></label>
+        <p><label>Final closing time for all events (your local time)
+          <input id="deadline" type="datetime-local" required>
+        </label></p>
+        <p>Set this once for the last event. Rotating the PIN keeps existing browsers signed in. Closing entry pauses guest access for everyone.</p>
+        <button id="rotate">Open and generate PIN</button>
+        <button id="close-entry" type="button">Close guest entry</button>
+        <p id="entry-error" class="error" role="alert"></p>
+      </form>
+    </section>
+    <section>
+      <h2>Storage</h2>
+      <progress id="meter"></progress>
+      <div id="usage"></div>
+      <p id="warning"></p>
+      <h2>Storage requests</h2>
+      <div id="requests"></div>
+      <form id="settings">
+        <label><input type="checkbox" id="enabled"> Accept new uploads</label>
+        <p><label>Close at (your local time, optional)<input type="datetime-local" id="closes"></label></p>
+        <button>Save settings</button>
+      </form>
+    </section>
+    <section>
+      <h2>Verified originals</h2>
+      <p id="totals"></p>
+      <details><summary>Uploads by guest</summary><div id="guests"></div></details>
+      <button id="export">Export all originals to a folder</button>
+      <p id="result" role="status"></p>
+    </section>
+    <section>
+      <h2>Gallery &amp; activity</h2>
+      <select id="filter"><option value="all">All activity</option><option value="completed">Private gallery</option><option value="failed">Failed uploads</option></select>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Updated</th><th>Guest</th><th>Day</th><th>Media</th><th>Status</th><th>Original</th></tr></thead>
+          <tbody id="list"></tbody>
+        </table>
+      </div>
+      <button id="more">Show more</button>
+    </section>
+  </div>
+</main>
+<script type="module" src="/admin.js"></script>
+</html>

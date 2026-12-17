@@ -1,0 +1,13 @@
+{
+  "rules": [
+    {
+      "allowed": {
+        "origins": ["https://wedding-camera.YOUR-SUBDOMAIN.workers.dev", "https://wedding-guest.YOUR-SUBDOMAIN.workers.dev"],
+        "methods": ["PUT"],
+        "headers": ["Content-Type"]
+      },
+      "exposeHeaders": ["ETag"],
+      "maxAgeSeconds": 600
+    }
+  ]
+}

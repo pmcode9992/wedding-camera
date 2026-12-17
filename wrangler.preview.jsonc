@@ -1,0 +1,7 @@
+{
+  "name": "wedding-camera-preview",
+  "compatibility_date": "2026-12-01",
+  "main": "./preview/guard.js",
+  "workers_dev": true,
+  "preview_urls": false
+}

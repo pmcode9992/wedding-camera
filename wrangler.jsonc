@@ -1,0 +1,13 @@
+{
+  "name": "wedding-camera",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "build": { "command": "node src/build.js" },
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": { "RESTRICTED_TEST": "1" },
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "wedding-originals" }],
+  "durable_objects": { "bindings": [{ "name": "EVENT", "class_name": "Wedding" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Wedding"] }]
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="queue-owner" content="QUEUE_OWNER">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our wedding &middot; Guest camera</title>
+<link rel="stylesheet" href="/style.css">
+<main>
+  <header>
+    <svg width="80" height="54" viewBox="0 0 80 54" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <circle cx="29" cy="32" r="18"/><circle cx="51" cy="32" r="18"/>
+      <path d="M40 9V1M32 11l-5-7M48 11l5-7"/>
+    </svg>
+    <p class="eyebrow">Our wedding</p>
+    <h1>Through your eyes</h1>
+    <p>Share a moment with the two of us.</p>
+  </header>
+  <form id="welcome">
+    <label for="name">Your name</label>
+    <input id="name" required maxlength="80" autocomplete="name" placeholder="First and last name">
+    <button>Open guest camera</button>
+  </form>
+  <section id="camera" hidden>
+    <div class="line"><strong id="guest"></strong><button id="change" class="link">Change name</button></div>
+    <p id="limits"></p>
+    <label>Event day
+      <select id="day"><option value="0">Optional</option></select>
+    </label>
+    <input type="file" id="image" accept="image/*" capture="environment" hidden>
+    <input type="file" id="video" accept="video/*" capture="environment" hidden>
+    <button id="photo">
+      <svg viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4v14H3Z"/><circle cx="12" cy="13" r="4"/></svg>
+      Take Photo
+    </button>
+    <button id="record">
+      <svg viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-4v12l-6-4"/></svg>
+      Record Video
+    </button>
+    <div id="upload-tools">
+      <input type="file" id="gallery" accept="image/*,video/*" multiple hidden>
+      <button id="choose">Upload from gallery</button>
+      <p>For a permanent backup, tap Save to device after capturing. Browser copies can be cleared.</p>
+      <p id="quota"></p>
+      <button id="request" hidden>Request more storage</button>
+      <button id="check" class="link" hidden>Check request status</button>
+    </div>
+    <p id="help">Confirm your shot in the camera to upload automatically. If prompted, choose Camera and allow camera and microphone access.</p>
+  </section>
+  <p id="notice" role="alert"></p>
+  <p id="warning" hidden>Keep this page open. If interrupted, reconnect and reopen in the same browser and account to resume saved files. Avoid private browsing.</p>
+  <section id="queue" aria-live="polite"></section>
+  <footer>Private &middot; Only the couple can view your originals.</footer>
+</main>
+<script type="module" src="/camera.js"></script>
+</html>

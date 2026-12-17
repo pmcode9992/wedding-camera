@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join our wedding</title>
+<link rel="stylesheet" href="/style.css">
+<main>
+  <header>
+    <p class="eyebrow">Our wedding</p>
+    <h1>Through your eyes</h1>
+    <p id="event">GUEST_EVENT</p>
+  </header>
+  <form id="join" method="post" hidden>
+    <label for="name">Your name</label>
+    <input id="name" required maxlength="80" autocomplete="name">
+    <label for="pin">Six-digit PIN displayed at the venue</label>
+    <input id="pin" type="password" required inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6">
+    <button>Join wedding</button>
+  </form>
+  <p role="alert" id="notice"></p>
+  <footer>Use your normal browser to stay signed in until closing.</footer>
+</main>
+<script type="module" src="/join.js"></script>
+</html>
